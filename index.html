@@ -28,6 +28,7 @@
         box-sizing: border-box;
         display: flex;
         align-items: center;
+        gap: 8px;
         width: min(93%, 1360px);
         min-height: 64px;
         margin-inline: auto;
@@ -37,10 +38,40 @@
         background: var(--page-background);
       }
 
+      .site-brand {
+        min-width: 0;
+      }
+
       .site-brand img {
         display: block;
-        width: auto;
-        height: clamp(28px, 3vw, 34px);
+        width: clamp(178px, 19vw, 216px);
+        max-width: 100%;
+        height: auto;
+      }
+
+      .social-links {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: clamp(4px, 1vw, 8px);
+        margin-inline-start: auto;
+      }
+
+      .social-link {
+        display: grid;
+        width: clamp(32px, 4vw, 38px);
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 8px;
+        opacity: 0.64;
+      }
+
+      .social-link[href]:is(:hover, :focus-visible) {
+        opacity: 1;
+      }
+
+      .social-link img {
+        display: block;
       }
     </style>
   </head>
@@ -49,6 +80,17 @@
       <a class="site-brand" href="./">
         <img src="assets/youcai-finance-wordmark.png?v=2" alt="YOUCAI.FINANCE 首页" width="864" height="136">
       </a>
+      <nav class="social-links" aria-label="社交媒体">
+        <a class="social-link" role="link" aria-label="YouTube" aria-disabled="true">
+          <img src="assets/social/youtube.svg" alt="" width="20" height="20">
+        </a>
+        <a class="social-link" role="link" aria-label="X" aria-disabled="true">
+          <img src="assets/social/x.svg" alt="" width="20" height="20">
+        </a>
+        <a class="social-link" role="link" aria-label="Telegram" aria-disabled="true">
+          <img src="assets/social/telegram.svg" alt="" width="20" height="20">
+        </a>
+      </nav>
     </header>
   </body>
 </html>
