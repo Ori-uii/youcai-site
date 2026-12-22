@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YOUCAI</title>
     <style>
+      @font-face {
+        font-family: "Barlow Semi Condensed";
+        src: url("assets/barlow-semi-condensed-900-italic.woff2") format("woff2");
+        font-style: italic;
+        font-weight: 900;
+        font-display: swap;
+      }
+
       :root {
         --page-background: #fff;
         --header-inset: 10px;
@@ -35,18 +43,22 @@
         background: var(--page-background);
       }
 
-      .site-brand img {
+      .site-brand {
         display: block;
-        width: auto;
-        height: clamp(20px, 2vw, 24px);
+        color: #204326;
+        font-family: "Barlow Semi Condensed", Arial, sans-serif;
+        font-size: clamp(28px, 3vw, 34px);
+        font-weight: 900;
+        font-style: italic;
+        line-height: 1;
+        letter-spacing: -0.025em;
+        text-decoration: none;
       }
     </style>
   </head>
   <body>
     <header class="site-header">
-      <a class="site-brand" href="./">
-        <img src="assets/youcai-wordmark.svg" alt="YOUCAI 首页" width="384" height="74">
-      </a>
+      <a class="site-brand" href="./" aria-label="YOUCAI 首页">YOUCAI</a>
     </header>
   </body>
 </html>
