@@ -1,0 +1,101 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("noto-sans-sc-700-footer.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.site-footer {
+  padding-block: clamp(54px, 7.3vw, 108px) clamp(26px, 3.5vw, 44px);
+  background: linear-gradient(180deg, #fff 0%, #f8fbfe 38%, #e8f2fa 75%, #dcebf7 100%);
+  color: #20272e;
+  font: 400 14px/1.65 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.site-footer-inner {
+  width: calc(var(--site-width) - 2 * (var(--site-padding) + 1px));
+  margin-inline: auto;
+}
+
+.site-footer-main {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+
+.site-footer-brand img {
+  display: block;
+  width: min(100%, 192px);
+  height: auto;
+}
+
+.site-footer-brand p {
+  margin: 15px 0 0;
+  color: #485560;
+  font: 700 16px/1.5 "Alibaba PuHuiTi B", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.site-footer-categories {
+  position: relative;
+  inset-inline-start: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px clamp(12px, 2.3vw, 36px);
+}
+
+.site-footer-categories h2 {
+  margin: 0 0 16px;
+  font: 700 16px/1.4 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.site-footer-categories ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #647381;
+  overflow-wrap: anywhere;
+}
+
+.site-footer-contact {
+  margin: clamp(30px, 5vw, 70px) 0 0;
+  padding-block-start: 20px;
+  border-block-start: 1px solid rgb(59 93 124 / 18%);
+  color: #4d5f6e;
+  text-align: end;
+}
+
+.site-footer-contact a {
+  color: #304f66;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .site-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer-categories {
+    inset-inline-start: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-footer-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer-contact {
+    text-align: start;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-footer-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

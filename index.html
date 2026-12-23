@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <link rel="stylesheet" href="assets/homepage.css">
+    <link rel="stylesheet" href="assets/footer.css">
     <script src="assets/homepage.js" defer></script>
     <style>
       @font-face {
@@ -19,6 +20,7 @@
       :root {
         --page-background: #fff;
         --header-inset: 10px;
+        --site-header-min-height: 64px;
         --site-width: min(93%, 1360px);
         --site-padding: clamp(12px, 2vw, 28px);
       }
@@ -41,7 +43,7 @@
         align-items: center;
         gap: 8px;
         width: var(--site-width);
-        min-height: 64px;
+        min-height: var(--site-header-min-height);
         margin-inline: auto;
         padding-inline: var(--site-padding);
         border: 1px solid #e9e9e9;
@@ -194,5 +196,58 @@
         </div>
       </section>
     </main>
+    <footer class="site-footer" id="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-brand">
+            <img src="assets/youcai-finance-wordmark.png?v=2" alt="YOUCAI.FINANCE" width="864" height="136">
+            <p>金融科技服务美好生活</p>
+          </div>
+          <div class="site-footer-categories">
+            <section>
+              <h2>跨境金融</h2>
+              <ul>
+                <li>预留条目一</li>
+                <li>预留条目二</li>
+                <li>预留条目三</li>
+              </ul>
+            </section>
+            <section>
+              <h2>加密货币</h2>
+              <ul>
+                <li>预留条目一</li>
+                <li>预留条目二</li>
+                <li>预留条目三</li>
+              </ul>
+            </section>
+            <section>
+              <h2>出海生活</h2>
+              <ul>
+                <li>预留条目一</li>
+                <li>预留条目二</li>
+                <li>预留条目三</li>
+              </ul>
+            </section>
+            <section>
+              <h2>购买商品</h2>
+              <ul>
+                <li>预留条目一</li>
+                <li>预留条目二</li>
+                <li>预留条目三</li>
+              </ul>
+            </section>
+            <section>
+              <h2>AI算力</h2>
+              <ul>
+                <li>预留条目一</li>
+                <li>预留条目二</li>
+                <li>预留条目三</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <p class="site-footer-contact">商务合作：<a href="mailto:szh_sysu@126.com">szh_sysu@126.com</a></p>
+      </div>
+    </footer>
   </body>
 </html>
