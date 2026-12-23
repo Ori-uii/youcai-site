@@ -7,6 +7,13 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/noto-sans-sc-700-categories.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+
       :root {
         --page-background: #fff;
         --header-inset: 10px;
@@ -49,6 +56,20 @@
         height: auto;
       }
 
+      .site-categories {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        margin: 0 54px;
+        padding: 0;
+        list-style: none;
+        color: #141414;
+        font: 700 22px/1.3 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+        text-align: center;
+        white-space: nowrap;
+      }
+
       .social-links {
         display: flex;
         flex: none;
@@ -73,6 +94,46 @@
       .social-link img {
         display: block;
       }
+
+      @media (max-width: 1100px) {
+        .site-categories {
+          margin-inline: 24px;
+          font-size: 18px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .site-header {
+          flex-wrap: wrap;
+          padding-block: 10px;
+        }
+
+        .site-brand img {
+          width: clamp(148px, 43vw, 178px);
+        }
+
+        .site-categories {
+          order: 1;
+          flex: 0 0 100%;
+          margin: 2px 0 4px;
+          font-size: 16px;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .site-categories {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          row-gap: 8px;
+        }
+
+        .site-categories li {
+          grid-column: span 2;
+        }
+
+        .site-categories li:nth-child(4) {
+          grid-column: 2 / span 2;
+        }
+      }
     </style>
   </head>
   <body>
@@ -80,6 +141,13 @@
       <a class="site-brand" href="./">
         <img src="assets/youcai-finance-wordmark.png?v=2" alt="YOUCAI.FINANCE 首页" width="864" height="136">
       </a>
+      <ul class="site-categories" aria-label="网站分类">
+        <li>跨境金融</li>
+        <li>加密货币</li>
+        <li>出海生活</li>
+        <li>教程文档</li>
+        <li>算力中心</li>
+      </ul>
       <nav class="social-links" aria-label="社交媒体">
         <a class="social-link" href="https://www.youtube.com/@suyoucai" target="_blank" rel="noopener" aria-label="YouTube">
           <img src="assets/social/youtube.svg" alt="" width="20" height="20">
