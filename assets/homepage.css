@@ -3,7 +3,7 @@
   src: url("alibaba-puhuiti-b-homepage.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 
 .homepage {
