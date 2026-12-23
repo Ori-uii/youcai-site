@@ -6,6 +6,8 @@
     <title>YOUCAI.FINANCE</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+    <link rel="stylesheet" href="assets/homepage.css">
+    <script src="assets/homepage.js" defer></script>
     <style>
       @font-face {
         font-family: "Noto Sans SC";
@@ -17,6 +19,8 @@
       :root {
         --page-background: #fff;
         --header-inset: 10px;
+        --site-width: min(93%, 1360px);
+        --site-padding: clamp(12px, 2vw, 28px);
       }
 
       body {
@@ -36,10 +40,10 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        width: min(93%, 1360px);
+        width: var(--site-width);
         min-height: 64px;
         margin-inline: auto;
-        padding-inline: clamp(12px, 2vw, 28px);
+        padding-inline: var(--site-padding);
         border: 1px solid #e9e9e9;
         border-radius: 16px;
         background: var(--page-background);
@@ -165,5 +169,30 @@
         </a>
       </nav>
     </header>
+    <main class="homepage">
+      <h1 class="homepage-title"><span>金融科技服务美好生活</span></h1>
+      <section class="promotions" aria-label="首页推荐" aria-roledescription="轮播">
+        <div class="promotion-window">
+          <div class="promotion-stage" id="promotion-stage">
+            <article class="promotion-card" id="promotion-featured" aria-labelledby="feature-featured" style="--slide-offset: 0"></article>
+            <article class="promotion-card" id="promotion-guides" aria-labelledby="feature-guides" style="--slide-offset: 1" inert></article>
+            <article class="promotion-card" id="promotion-videos" aria-labelledby="feature-videos" style="--slide-offset: 2" inert></article>
+            <article class="promotion-card" id="promotion-products" aria-labelledby="feature-products" style="--slide-offset: -2" inert></article>
+            <article class="promotion-card" id="promotion-updates" aria-labelledby="feature-updates" style="--slide-offset: -1" inert></article>
+          </div>
+          <button class="promotion-arrow promotion-arrow--previous" type="button" aria-label="上一张" aria-controls="promotion-stage" data-promotion-step="-1"></button>
+          <button class="promotion-arrow promotion-arrow--next" type="button" aria-label="下一张" aria-controls="promotion-stage" data-promotion-step="1"></button>
+        </div>
+        <div class="promotion-controls">
+          <div class="promotion-tabs" role="group" aria-label="选择宣传框">
+            <button class="promotion-tab" type="button" id="feature-featured" aria-controls="promotion-featured" aria-pressed="true">精选推荐<span class="promotion-progress" aria-hidden="true"></span></button>
+            <button class="promotion-tab" type="button" id="feature-guides" aria-controls="promotion-guides" aria-pressed="false">实用教程<span class="promotion-progress" aria-hidden="true"></span></button>
+            <button class="promotion-tab" type="button" id="feature-videos" aria-controls="promotion-videos" aria-pressed="false">视频精选<span class="promotion-progress" aria-hidden="true"></span></button>
+            <button class="promotion-tab" type="button" id="feature-products" aria-controls="promotion-products" aria-pressed="false">商品推荐<span class="promotion-progress" aria-hidden="true"></span></button>
+            <button class="promotion-tab" type="button" id="feature-updates" aria-controls="promotion-updates" aria-pressed="false">最新动态<span class="promotion-progress" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

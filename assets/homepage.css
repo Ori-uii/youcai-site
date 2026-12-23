@@ -1,0 +1,201 @@
+@font-face {
+  font-family: "Alibaba PuHuiTi B";
+  src: url("alibaba-puhuiti-b-homepage.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.homepage {
+  --homepage-width: calc(var(--site-width) - 2 * (var(--site-padding) + 1px));
+  margin-block: clamp(30px, 3.8vw, 66px) 64px;
+  color: #141414;
+  font: 700 14px/1.5 "Alibaba PuHuiTi B", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-synthesis: none;
+}
+
+.homepage-title {
+  width: var(--homepage-width);
+  margin-inline: auto;
+  margin-block: 0 clamp(20px, 2vw, 32px);
+  font-size: clamp(25px, 3.4vw, 54px);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.homepage-title span {
+  display: inline-block;
+  margin-inline-start: 3px;
+}
+
+.promotions {
+  --promotion-gap: clamp(10px, 1.7vw, 30px);
+  max-width: 2100px;
+  margin-inline: auto;
+}
+
+.promotion-window {
+  --promotion-arrow-size: clamp(40px, 3.2vw, 48px);
+  --promotion-arrow-inset: max(
+    8px,
+    calc((100% - var(--homepage-width) - 2 * var(--promotion-gap)) / 4 - var(--promotion-arrow-size) / 2)
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.promotion-stage,
+.promotion-controls {
+  width: var(--homepage-width);
+  margin-inline: auto;
+}
+
+.promotion-stage {
+  position: relative;
+  aspect-ratio: 2.17;
+}
+
+.promotion-card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.65vw, 26px);
+  border: 1px solid #dce2e7;
+  background: #edf0f3;
+  transform: translateX(calc(var(--slide-offset) * (100% + var(--promotion-gap))));
+}
+
+.promotion-card:nth-child(2) {
+  background: #f1f0f5;
+}
+
+.promotion-card:nth-child(3) {
+  background: #eaf1f0;
+}
+
+.promotion-card:nth-child(4) {
+  background: #f4f0eb;
+}
+
+.promotion-card:nth-child(5) {
+  background: #eaf0f5;
+}
+
+.promotion-card[data-slide-motion] {
+  transition: transform 500ms cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+
+.promotion-arrow {
+  --arrow-angle: 45deg;
+  --arrow-centering: -2px;
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  width: var(--promotion-arrow-size);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(37 42 48 / 14%);
+  border-radius: 50%;
+  color: rgb(37 42 48 / 78%);
+  background: rgb(255 255 255 / 68%);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.promotion-arrow--previous {
+  --arrow-angle: -135deg;
+  --arrow-centering: 2px;
+  inset-inline-start: var(--promotion-arrow-inset);
+}
+
+.promotion-arrow--next {
+  inset-inline-end: var(--promotion-arrow-inset);
+}
+
+.promotion-arrow::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(var(--arrow-centering)) rotate(var(--arrow-angle));
+}
+
+.promotion-arrow:is(:hover, :focus-visible) {
+  color: #141414;
+  background: rgb(255 255 255 / 94%);
+}
+
+.promotion-arrow:focus-visible {
+  outline: 2px solid #454e57;
+  outline-offset: 2px;
+}
+
+.promotion-controls {
+  margin-block-start: 16px;
+}
+
+.promotion-tabs {
+  display: grid;
+  width: min(100%, 960px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.9vw, 28px);
+}
+
+.promotion-tab {
+  position: relative;
+  min-height: 42px;
+  padding: 4px 0 9px;
+  border: 0;
+  border-block-end: 1px solid #dce2e7;
+  color: #626b74;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(15px, 1.12vw, 16.5px);
+  letter-spacing: 0.055em;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.promotion-tab:is(:hover, [aria-pressed="true"]) {
+  color: #141414;
+}
+
+.promotion-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #20252b;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 700px) {
+  .promotion-stage {
+    aspect-ratio: 1.46;
+  }
+
+  .promotion-controls {
+    margin-block-start: 10px;
+  }
+
+  .promotion-tabs {
+    gap: clamp(4px, 1.1vw, 10px);
+  }
+
+  .promotion-tab {
+    font-size: clamp(10px, 3vw, 15px);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promotion-card[data-slide-motion] {
+    transition: none;
+  }
+}
