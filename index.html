@@ -7,183 +7,13 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <link rel="preload" href="assets/alibaba-puhuiti-b-homepage.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/homepage.css?v=7">
-    <link rel="stylesheet" href="assets/footer.css?v=5">
+    <link rel="preload" href="assets/noto-sans-sc-600-categories-v3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/noto-sans-sc-700-footer.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css?v=2">
+    <link rel="stylesheet" href="assets/homepage.css?v=11">
+    <link rel="stylesheet" href="assets/footer.css?v=7">
     <script src="assets/homepage.js" defer></script>
-    <style>
-      @font-face {
-        font-family: "Noto Sans SC";
-        src: url("assets/noto-sans-sc-600-categories-v3.woff2") format("woff2");
-        font-weight: 600;
-        font-display: swap;
-      }
-
-      :root {
-        --page-background: #fff;
-        --header-inset: 10px;
-        --site-header-min-height: 64px;
-        --site-width: min(93%, 1360px);
-        --site-padding: clamp(12px, 2vw, 28px);
-      }
-
-      body {
-        box-sizing: border-box;
-        min-height: 100vh;
-        min-height: 100svh;
-        margin: 0;
-        padding-block-start: var(--header-inset);
-        background: var(--page-background);
-      }
-
-      .site-header {
-        position: sticky;
-        top: var(--header-inset);
-        z-index: 1;
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        width: var(--site-width);
-        min-height: var(--site-header-min-height);
-        margin-inline: auto;
-        padding-inline: var(--site-padding);
-        border: 1px solid #e9e9e9;
-        border-radius: 16px;
-        background: var(--page-background);
-      }
-
-      .site-brand {
-        min-width: 0;
-      }
-
-      .site-brand img {
-        display: block;
-        width: clamp(178px, 19vw, 216px);
-        max-width: 100%;
-        height: auto;
-      }
-
-      .site-categories {
-        display: grid;
-        flex: 1;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        align-items: center;
-        margin: 0 54px;
-        padding: 0;
-        list-style: none;
-        color: #141414;
-        font: 600 22px/1.3 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
-        text-align: center;
-        white-space: nowrap;
-        transform: translateY(1px);
-      }
-
-      .site-categories li {
-        position: relative;
-        justify-self: center;
-        inline-size: min(120px, calc(100% - 2px));
-        cursor: default;
-      }
-
-      .site-categories li span {
-        display: block;
-        transform: skewX(-6deg) scaleX(0.96);
-      }
-
-      @media (hover: hover) {
-        .site-categories li::before {
-          position: absolute;
-          inset: -0.31em 0;
-          border-radius: 10px;
-          background-color: rgb(0 0 0 / 12%);
-          opacity: 0;
-          content: "";
-        }
-
-        .site-categories li:hover::before {
-          opacity: 1;
-        }
-      }
-
-      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-        .site-categories li::before {
-          transition: opacity 200ms ease-out 90ms;
-        }
-
-        .site-categories li:hover::before {
-          transition: opacity 120ms ease-out;
-        }
-
-        .site-categories:has(li:hover) li:not(:hover)::before {
-          transition: opacity 90ms ease-out;
-        }
-      }
-
-      .social-links {
-        display: flex;
-        flex: none;
-        align-items: center;
-        gap: clamp(4px, 1vw, 8px);
-        margin-inline-start: auto;
-      }
-
-      .social-link {
-        display: grid;
-        width: clamp(32px, 4vw, 38px);
-        aspect-ratio: 1;
-        place-items: center;
-        border-radius: 8px;
-        opacity: 0.64;
-      }
-
-      .social-link[href]:is(:hover, :focus-visible) {
-        opacity: 1;
-      }
-
-      .social-link img {
-        display: block;
-      }
-
-      @media (max-width: 1100px) {
-        .site-categories {
-          margin-inline: 24px;
-          font-size: 18px;
-        }
-      }
-
-      @media (max-width: 900px) {
-        .site-header {
-          flex-wrap: wrap;
-          padding-block: 10px;
-        }
-
-        .site-brand img {
-          width: clamp(148px, 43vw, 178px);
-        }
-
-        .site-categories {
-          order: 1;
-          flex: 0 0 100%;
-          margin: 2px 0 4px;
-          font-size: 16px;
-        }
-      }
-
-      @media (max-width: 440px) {
-        .site-categories {
-          grid-template-columns: repeat(6, minmax(0, 1fr));
-          row-gap: 10px;
-        }
-
-        .site-categories li {
-          grid-column: span 2;
-        }
-
-        .site-categories li:nth-child(4) {
-          grid-column: 2 / span 2;
-        }
-      }
-    </style>
+    <script src="assets/category-fonts.js" data-footer></script>
   </head>
   <body>
     <header class="site-header">
@@ -194,7 +24,7 @@
         <li><span>跨境金融</span></li>
         <li><span>加密货币</span></li>
         <li><span>出海生活</span></li>
-        <li><span>购买商品</span></li>
+        <li><a href="shop/"><span>购买商品</span></a></li>
         <li><span>AI算力</span></li>
       </ul>
       <nav class="social-links" aria-label="社交媒体">
@@ -267,7 +97,7 @@
               </ul>
             </section>
             <section>
-              <h2>购买商品</h2>
+              <h2><a href="shop/">购买商品</a></h2>
               <ul>
                 <li>预留条目一</li>
                 <li>预留条目二</li>

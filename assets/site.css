@@ -1,0 +1,213 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("noto-sans-sc-600-categories-v3.woff2") format("woff2");
+  font-weight: 600;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi B";
+  src: url("alibaba-puhuiti-b-homepage.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+}
+
+:root {
+  --page-background: #fff;
+  --header-inset: 10px;
+  --site-header-min-height: 64px;
+  --site-width: min(93%, 1360px);
+  --site-padding: clamp(12px, 2vw, 28px);
+  --category-font-fallback: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --category-font: var(--category-font-fallback);
+}
+
+:root.category-fonts-ready {
+  --category-font: "Noto Sans SC", var(--category-font-fallback);
+}
+
+.category-fonts-loading :is(.site-categories span, .site-footer-categories h2) {
+  visibility: hidden;
+}
+
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding-block-start: var(--header-inset);
+  background: var(--page-background);
+}
+
+.site-header {
+  position: sticky;
+  top: var(--header-inset);
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--site-width);
+  min-height: var(--site-header-min-height);
+  margin-inline: auto;
+  padding-inline: var(--site-padding);
+  border: 1px solid #e9e9e9;
+  border-radius: 16px;
+  background: var(--page-background);
+}
+
+.site-brand {
+  min-width: 0;
+}
+
+.site-brand img {
+  display: block;
+  width: clamp(178px, 19vw, 216px);
+  max-width: 100%;
+  height: auto;
+}
+
+.site-categories {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  margin: 0 54px;
+  padding: 0;
+  list-style: none;
+  color: #141414;
+  font: 600 22px/1.3 var(--category-font);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateY(1px);
+}
+
+.site-categories li {
+  position: relative;
+  justify-self: center;
+  inline-size: min(120px, calc(100% - 2px));
+  cursor: default;
+}
+
+.site-categories li span {
+  display: block;
+  transform: skewX(-6deg) scaleX(0.96);
+}
+
+.site-categories a {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-categories a::after {
+  position: absolute;
+  inset: -0.31em 0;
+  content: "";
+}
+
+.site-categories a:focus-visible {
+  outline: 2px solid #536273;
+  outline-offset: 5px;
+}
+
+.site-categories li::before {
+  position: absolute;
+  inset: -0.31em 0;
+  border-radius: 10px;
+  background-color: rgb(0 0 0 / 12%);
+  opacity: 0;
+  content: "";
+}
+
+.site-categories li:has(a[aria-current="page"])::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .site-categories li:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-categories li::before {
+    transition: opacity 200ms ease-out 90ms;
+  }
+
+  .site-categories li:hover::before {
+    transition: opacity 120ms ease-out;
+  }
+
+  .site-categories:has(li:hover) li:not(:hover)::before {
+    transition: opacity 90ms ease-out;
+  }
+}
+
+.social-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(4px, 1vw, 8px);
+  margin-inline-start: auto;
+}
+
+.social-link {
+  display: grid;
+  width: clamp(32px, 4vw, 38px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 8px;
+  opacity: 0.64;
+}
+
+.social-link[href]:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.social-link img {
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .site-categories {
+    margin-inline: 24px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .site-brand img {
+    width: clamp(148px, 43vw, 178px);
+  }
+
+  .site-categories {
+    order: 1;
+    flex: 0 0 100%;
+    margin: 2px 0 4px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  .site-categories {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+
+  .site-categories li {
+    grid-column: span 2;
+  }
+
+  .site-categories li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}

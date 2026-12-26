@@ -3,7 +3,7 @@
   src: url("noto-sans-sc-700-footer.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 
 .site-footer {
@@ -50,7 +50,17 @@
 
 .site-footer-categories h2 {
   margin: 0 0 16px;
-  font: 700 16px/1.4 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font: 700 16px/1.4 var(--category-font);
+}
+
+.site-footer-categories h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer-categories h2 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .site-footer-categories ul {

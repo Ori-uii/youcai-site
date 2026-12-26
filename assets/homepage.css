@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Alibaba PuHuiTi B";
-  src: url("alibaba-puhuiti-b-homepage.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: optional;
-}
-
 .homepage {
   --homepage-width: calc(var(--site-width) - 2 * (var(--site-padding) + 1px));
   --homepage-top-space: clamp(30px, 3.8vw, 66px);
@@ -33,6 +25,7 @@
 .homepage-title span {
   display: inline-block;
   margin-inline-start: 3px;
+  transform: skewX(-6deg);
 }
 
 .promotions {
@@ -68,6 +61,8 @@
   inset: 0;
   margin: 0;
   overflow: hidden;
+  background: #000;
+  transform: translateX(calc(var(--slide-offset) * (100% + var(--promotion-gap))));
   border-radius: 0 var(--promotion-corner-radius) 0 var(--promotion-corner-radius);
   clip-path: polygon(34% 0, 100% 0, 100% 79%, 77% 100%, 0 100%, 0 32%);
   clip-path: shape(
@@ -84,8 +79,6 @@
     curve to 34% 0 with 33.4% 0,
     close
   );
-  background: #000;
-  transform: translateX(calc(var(--slide-offset) * (100% + var(--promotion-gap))));
 }
 
 .promotion-card[data-slide-motion] {
