@@ -27,27 +27,37 @@
 }
 
 .shop-promotion {
-  display: flex;
+  display: grid;
   flex: none;
-  flex-wrap: wrap;
-  align-content: start;
-  justify-content: space-evenly;
-  column-gap: clamp(14px, 2.4vw, 34px);
+  grid-template-columns: repeat(6, max-content);
+  align-content: center;
+  justify-content: space-between;
+  gap: 4px 8px;
   box-sizing: border-box;
   width: var(--shop-width);
-  block-size: var(--shop-promo-height);
+  min-block-size: var(--shop-promo-height);
   margin-inline: auto;
-  padding-inline: clamp(11px, 1.7vw, 24px);
-  overflow: hidden;
+  padding: 8px clamp(20px, 1.7vw, 24px);
   border-radius: 999px;
   background: #b2ee5f;
   color: #171b12;
-  font: 700 clamp(12px, 1.18vw, 17.5px)/var(--shop-promo-height) "Alibaba PuHuiTi Shop", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font: 700 clamp(12px, 1.18vw, 17.5px)/1.4 "Alibaba PuHuiTi Shop", "Microsoft YaHei", "PingFang SC", sans-serif;
 }
 
 .shop-promotion span {
-  flex: none;
   white-space: nowrap;
+}
+
+@media (max-width: 920px) {
+  .shop-promotion {
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-promotion {
+    grid-template-columns: repeat(2, max-content);
+  }
 }
 
 .shop-grid {
