@@ -7,8 +7,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <link rel="preload" href="assets/alibaba-puhuiti-b-homepage.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/homepage.css?v=2">
-    <link rel="stylesheet" href="assets/footer.css">
+    <link rel="stylesheet" href="assets/homepage.css?v=7">
+    <link rel="stylesheet" href="assets/footer.css?v=5">
     <script src="assets/homepage.js" defer></script>
     <style>
       @font-face {
@@ -79,7 +79,44 @@
       }
 
       .site-categories li {
+        position: relative;
+        justify-self: center;
+        inline-size: min(120px, calc(100% - 2px));
+        cursor: default;
+      }
+
+      .site-categories li span {
+        display: block;
         transform: skewX(-6deg) scaleX(0.96);
+      }
+
+      @media (hover: hover) {
+        .site-categories li::before {
+          position: absolute;
+          inset: -0.31em 0;
+          border-radius: 10px;
+          background-color: rgb(0 0 0 / 12%);
+          opacity: 0;
+          content: "";
+        }
+
+        .site-categories li:hover::before {
+          opacity: 1;
+        }
+      }
+
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .site-categories li::before {
+          transition: opacity 200ms ease-out 90ms;
+        }
+
+        .site-categories li:hover::before {
+          transition: opacity 120ms ease-out;
+        }
+
+        .site-categories:has(li:hover) li:not(:hover)::before {
+          transition: opacity 90ms ease-out;
+        }
       }
 
       .social-links {
@@ -135,7 +172,7 @@
       @media (max-width: 440px) {
         .site-categories {
           grid-template-columns: repeat(6, minmax(0, 1fr));
-          row-gap: 8px;
+          row-gap: 10px;
         }
 
         .site-categories li {
@@ -154,11 +191,11 @@
         <img src="assets/youcai-finance-wordmark.png?v=2" alt="YOUCAI.FINANCE 首页" width="864" height="136">
       </a>
       <ul class="site-categories" aria-label="网站分类">
-        <li>跨境金融</li>
-        <li>加密货币</li>
-        <li>出海生活</li>
-        <li>购买商品</li>
-        <li>AI算力</li>
+        <li><span>跨境金融</span></li>
+        <li><span>加密货币</span></li>
+        <li><span>出海生活</span></li>
+        <li><span>购买商品</span></li>
+        <li><span>AI算力</span></li>
       </ul>
       <nav class="social-links" aria-label="社交媒体">
         <a class="social-link" href="https://www.youtube.com/@suyoucai" target="_blank" rel="noopener" aria-label="YouTube">
@@ -177,8 +214,8 @@
       <section class="promotions" aria-label="首页推荐" aria-roledescription="轮播">
         <div class="promotion-window">
           <div class="promotion-stage" id="promotion-stage">
-            <article class="promotion-card" id="promotion-featured" aria-labelledby="feature-featured" style="--slide-offset: 0"></article>
-            <article class="promotion-card" id="promotion-guides" aria-labelledby="feature-guides" style="--slide-offset: 1" inert></article>
+            <article class="promotion-card" id="promotion-guides" aria-labelledby="feature-guides" style="--slide-offset: 0"></article>
+            <article class="promotion-card" id="promotion-featured" aria-labelledby="feature-featured" style="--slide-offset: 1" inert></article>
             <article class="promotion-card" id="promotion-videos" aria-labelledby="feature-videos" style="--slide-offset: 2" inert></article>
             <article class="promotion-card" id="promotion-products" aria-labelledby="feature-products" style="--slide-offset: -2" inert></article>
             <article class="promotion-card" id="promotion-updates" aria-labelledby="feature-updates" style="--slide-offset: -1" inert></article>
@@ -188,8 +225,8 @@
         </div>
         <div class="promotion-controls">
           <div class="promotion-tabs" role="group" aria-label="选择宣传框">
-            <button class="promotion-tab" type="button" id="feature-featured" aria-controls="promotion-featured" aria-pressed="true">精选推荐<span class="promotion-progress" aria-hidden="true"></span></button>
-            <button class="promotion-tab" type="button" id="feature-guides" aria-controls="promotion-guides" aria-pressed="false">实用教程<span class="promotion-progress" aria-hidden="true"></span></button>
+            <button class="promotion-tab" type="button" id="feature-guides" aria-controls="promotion-guides" aria-pressed="true">实用教程<span class="promotion-progress" aria-hidden="true"></span></button>
+            <button class="promotion-tab" type="button" id="feature-featured" aria-controls="promotion-featured" aria-pressed="false">精选推荐<span class="promotion-progress" aria-hidden="true"></span></button>
             <button class="promotion-tab" type="button" id="feature-videos" aria-controls="promotion-videos" aria-pressed="false">视频精选<span class="promotion-progress" aria-hidden="true"></span></button>
             <button class="promotion-tab" type="button" id="feature-products" aria-controls="promotion-products" aria-pressed="false">商品推荐<span class="promotion-progress" aria-hidden="true"></span></button>
             <button class="promotion-tab" type="button" id="feature-updates" aria-controls="promotion-updates" aria-pressed="false">最新动态<span class="promotion-progress" aria-hidden="true"></span></button>

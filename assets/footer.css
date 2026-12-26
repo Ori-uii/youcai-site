@@ -7,8 +7,11 @@
 }
 
 .site-footer {
-  padding-block: clamp(54px, 7.3vw, 108px) clamp(26px, 3.5vw, 44px);
-  background: linear-gradient(180deg, #fff 0%, #f8fbfe 38%, #e8f2fa 75%, #dcebf7 100%);
+  --footer-desktop-lift: 16px;
+  padding-block:
+    calc(clamp(54px, 7.3vw, 108px) - clamp(14px, 1.8vw, 24px) - var(--footer-desktop-lift))
+    clamp(22px, 2.25vw, 32px);
+  background: var(--page-background);
   color: #20272e;
   font: 400 14px/1.65 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
 }
@@ -75,6 +78,10 @@
 }
 
 @media (max-width: 900px) {
+  .site-footer {
+    --footer-desktop-lift: 0px;
+  }
+
   .site-footer-main {
     grid-template-columns: minmax(0, 1fr);
   }

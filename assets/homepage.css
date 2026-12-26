@@ -63,30 +63,29 @@
 }
 
 .promotion-card {
+  --promotion-corner-radius: clamp(8px, 1.15vw, 16px);
   position: absolute;
   inset: 0;
   margin: 0;
   overflow: hidden;
-  border-radius: clamp(14px, 1.65vw, 26px);
-  border: 1px solid #dce2e7;
-  background: #edf0f3;
+  border-radius: 0 var(--promotion-corner-radius) 0 var(--promotion-corner-radius);
+  clip-path: polygon(34% 0, 100% 0, 100% 79%, 77% 100%, 0 100%, 0 32%);
+  clip-path: shape(
+    from 34% 0,
+    line to 100% 0,
+    line to 100% 77.5%,
+    curve to 99.5% 79.1% with 100% 78.6%,
+    line to 78% 99.6%,
+    curve to 77% 100% with 77.6% 100%,
+    line to 0 100%,
+    line to 0 33.3%,
+    curve to 0.5% 31.8% with 0 32.3%,
+    line to 33% 0.4%,
+    curve to 34% 0 with 33.4% 0,
+    close
+  );
+  background: #000;
   transform: translateX(calc(var(--slide-offset) * (100% + var(--promotion-gap))));
-}
-
-.promotion-card:nth-child(2) {
-  background: #f1f0f5;
-}
-
-.promotion-card:nth-child(3) {
-  background: #eaf1f0;
-}
-
-.promotion-card:nth-child(4) {
-  background: #f4f0eb;
-}
-
-.promotion-card:nth-child(5) {
-  background: #eaf0f5;
 }
 
 .promotion-card[data-slide-motion] {
