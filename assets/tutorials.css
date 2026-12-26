@@ -1,0 +1,107 @@
+.tutorial-page {
+  width: var(--site-width);
+  margin-inline: auto;
+  padding-block: clamp(30px, 5vw, 66px) clamp(38px, 6vw, 82px);
+  color: #141414;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+.tutorial-page section + section {
+  margin-block-start: clamp(28px, 4vw, 56px);
+}
+
+.tutorial-page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tutorial-category {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: min(100%, 480px);
+  min-height: clamp(56px, 6vw, 72px);
+  margin: 0 0 clamp(18px, 2.2vw, 28px);
+  padding: 8px clamp(12px, 1.6vw, 22px);
+  color: #142e20;
+  font-size: clamp(21px, 2.35vw, 29px);
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.tutorial-category::before {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * clamp(26px, 4vw, 38px)) -30px 0 112px;
+  background: url("cross-border-botanical.png") center 12% / 100% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 0%, black 29%, black 73%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, black 32%);
+  mask-composite: intersect;
+  pointer-events: none;
+  content: "";
+}
+
+.tutorial-category span {
+  transform: skewX(-6deg);
+}
+
+.tutorial-category--long::before {
+  inset-inline-start: 168px;
+}
+
+.tutorial-covers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 1.3vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tutorial-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 10px rgb(13 26 18 / 12%);
+}
+
+@media (max-width: 1199px) {
+  .tutorial-covers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .tutorial-category::before {
+    inset: -26px 0 0 clamp(76px, 22vw, 112px);
+    background-size: cover;
+  }
+
+  .tutorial-category--long::before {
+    inset-inline-start: clamp(116px, 31vw, 142px);
+  }
+
+  .tutorial-covers {
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(136px, 32vw, 190px);
+    grid-template-columns: none;
+    margin-inline: -10px;
+    padding: 4px 10px 14px;
+    overflow-x: auto;
+    scroll-padding-inline: 10px;
+    scroll-snap-type: x proximity;
+  }
+
+  .tutorial-covers li {
+    scroll-snap-align: start;
+  }
+}
