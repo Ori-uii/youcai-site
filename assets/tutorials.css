@@ -133,17 +133,7 @@
   }
 
   .tutorial-covers {
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(136px, 32vw, 190px);
-    grid-template-columns: none;
-    margin-inline: -10px;
-    padding: 4px 10px 14px;
-    overflow-x: auto;
-    scroll-padding-inline: 10px;
-    scroll-snap-type: x proximity;
-  }
-
-  .tutorial-covers li {
-    scroll-snap-align: start;
+    grid-template-columns: repeat(auto-fill, min(100%, clamp(136px, 32vw, 190px)));
+    padding-block: 4px 14px;
   }
 }
