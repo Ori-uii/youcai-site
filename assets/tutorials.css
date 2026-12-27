@@ -1,4 +1,5 @@
 .tutorial-page {
+  --tutorial-leaf-overhang: clamp(16px, 2vw, 28px);
   width: var(--site-width);
   margin-inline: auto;
   padding-block: clamp(30px, 5vw, 66px) clamp(38px, 6vw, 82px);
@@ -7,7 +8,7 @@
 }
 
 .tutorial-page section + section {
-  margin-block-start: clamp(28px, 4vw, 56px);
+  margin-block-start: var(--tutorial-leaf-overhang);
 }
 
 .tutorial-page-heading {
@@ -25,13 +26,13 @@
   isolation: isolate;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   width: min(100%, 480px);
   min-height: clamp(56px, 6vw, 72px);
   margin: 0 0 clamp(18px, 2.2vw, 28px);
-  padding: 8px clamp(12px, 1.6vw, 22px);
+  padding: 8px clamp(12px, 1.6vw, 22px) 0;
   color: #142e20;
-  font-size: clamp(21px, 2.35vw, 29px);
+  font-size: clamp(23px, 2.6vw, 32px);
   font-weight: 700;
   line-height: 1.28;
 }
@@ -39,10 +40,11 @@
 .tutorial-category::before {
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * clamp(26px, 4vw, 38px)) -30px 0 112px;
-  background: url("cross-border-botanical.png") center 12% / 100% auto no-repeat;
-  mask-image: linear-gradient(90deg, transparent 0%, black 29%, black 73%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, black 32%);
+  inset: calc(-1 * var(--tutorial-leaf-overhang)) -152px 0 112px;
+  background: url("cross-border-botanical.png") center top / 100% 190% no-repeat;
+  filter: url("botanical-mask.svg#remove-pale-background");
+  mask-image: linear-gradient(90deg, transparent 0%, black 21%, black 92%, transparent 100%),
+    linear-gradient(151deg, transparent 24%, black 43%);
   mask-composite: intersect;
   pointer-events: none;
   content: "";
@@ -53,7 +55,17 @@
 }
 
 .tutorial-category--long::before {
-  inset-inline-start: 168px;
+  inset-inline-start: 196px;
+}
+
+.tutorial-category::after {
+  position: absolute;
+  z-index: -2;
+  inset: -10px -74px 0 174px;
+  background: radial-gradient(ellipse 48% 57% at 52% 47%,
+    rgb(198 249 166 / 76%) 14%, rgb(198 249 166 / 44%) 54%, transparent 90%);
+  pointer-events: none;
+  content: "";
 }
 
 .tutorial-covers {
@@ -81,13 +93,25 @@
 }
 
 @media (max-width: 720px) {
+  .tutorial-page {
+    --tutorial-leaf-overhang: 14px;
+  }
+
+  .tutorial-page section + section {
+    margin-block-start: 0;
+  }
+
   .tutorial-category::before {
-    inset: -26px 0 0 clamp(76px, 22vw, 112px);
+    inset-inline: clamp(68px, 20vw, 104px) 0;
     background-size: cover;
   }
 
   .tutorial-category--long::before {
-    inset-inline-start: clamp(116px, 31vw, 142px);
+    inset-inline-start: clamp(142px, 32vw, 164px);
+  }
+
+  .tutorial-category::after {
+    inset: -6px 0 0 clamp(94px, 25vw, 132px);
   }
 
   .tutorial-covers {

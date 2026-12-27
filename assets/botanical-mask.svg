@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="remove-pale-background" color-interpolation-filters="sRGB">
+    <!-- Fade out the pale background by changing alpha while preserving the leaf colors. -->
+    <feColorMatrix in="SourceGraphic" type="matrix" result="matte" values="
+       0      0  0  0  0
+       0      0  0  0  0
+       0      0  0  0  0
+      -5.3125 0  0  0  3.25"/>
+    <feComposite in="SourceGraphic" in2="matte" operator="in"/>
+  </filter>
+</svg>
