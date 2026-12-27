@@ -82,8 +82,26 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  box-shadow: 0 6px 10px rgb(13 26 18 / 12%);
+  border-radius: 16px;
+  box-shadow: 0 0 2px 0.5px rgb(13 26 18 / 19%), 0 3px 6px rgb(13 26 18 / 13%),
+    0 10px 18px -6px rgb(13 26 18 / 28%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tutorial-cover:hover {
+    box-shadow: 0 0 2px 0.5px rgb(13 26 18 / 20%), 0 4px 8px rgb(13 26 18 / 16%),
+      0 14px 23px -6px rgb(13 26 18 / 33%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tutorial-cover {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .tutorial-cover:hover {
+    transform: translateY(-4px);
+  }
 }
 
 @media (max-width: 1199px) {
